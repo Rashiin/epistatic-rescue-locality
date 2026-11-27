@@ -112,7 +112,13 @@ double mutants, which is precisely the component rescue consists of.
 \citet{woolley2026} place a ceiling on what zero-shot variant-effect prediction
 can deliver in engineering settings, and \citet{ding2026} argue that protein
 foundation models should be judged by the experimental decisions they improve
-rather than by correlation alone. Where measurements are available, approaches
+rather than by correlation alone. Closest to the present work,
+\citet{kolchina2026} evaluate 95 zero-shot predictors on the epistatic subsets
+of 53 ProteinGym assays and find that none beats a baseline built from single
+mutants alone. They exclude supervised models from the comparison on the
+argument that such models exploit protein-specific labels rather than any
+understanding of the landscape. We take that argument as a hypothesis and test
+it: the split we describe below is what turns it into a measurement. Where measurements are available, approaches
 differ in how they spend them: \citet{faure2024mochi} fit interpretable
 energetic models with explicit coupling terms to deep mutational scans,
 \citet{beck2025metalic} meta-learn across assays so that a handful of
@@ -184,7 +190,15 @@ amino-acid genotypes, 8{,}000 of them free of stop codons, with 57 single and
 fitness to the His3 convention, $0 =$ median stop-codon genotype and
 $1 =$ wild type, so that a single damage threshold serves both landscapes. Note
 that under trimethoprim the wild type is not the optimum: it ranks 607th of
-9{,}261.
+9{,}261. \citet{baheti2025} have since reanalysed the same landscape at the
+nucleotide level and report that pairwise epistasis there is \emph{fluid},
+switching character with the surrounding background, that global epistasis is
+weak overall ($R^2 \approx 0.13$) and concentrated at two catalytically
+important nucleotides, and that what is predictable from a background's fitness
+is the \emph{distribution} of effects around it rather than the effect of any
+particular substitution. Our folA question is the complementary one: given that
+distribution, how many assays on the background itself are needed before a
+specific candidate can be ranked.
 
 \subsection{Task}
 
@@ -404,6 +418,15 @@ travels with it. Our coupling result sharpens the point in an unexpected
 direction: the locality is real, but it is not the locality that evolutionary
 couplings describe. Coupled pairs are no more epistatic than uncoupled ones in
 this landscape, so a model cannot be told in advance where to look.
+
+That an untrained alignment score ends up ahead of every trained model across
+regions should not be read as evidence that zero-shot prediction has solved
+anything. At $0.380$ it is a weak predictor in absolute terms, and
+\citet{kolchina2026} show across 53 assays that zero-shot models lose their
+advantage precisely on the epistatic genotypes. The two results fit together:
+zero-shot scores do not capture epistasis, and trained models that appear to
+capture it are, under the split that matters, capturing the training set
+instead. What wins here wins by default.
 
 The methodological implication is more general than the biology. Every result in
 Section~3.1 would have been reported as a success under the split the field
