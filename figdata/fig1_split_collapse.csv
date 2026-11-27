@@ -1,0 +1,7 @@
+predictor,by_background,by_background_se,by_segment,by_segment_se
+Additive null,0.0785,0.0080,0.0785,0.0080
+Zero-shot PSSM,0.3797,0.0120,0.3797,0.0120
+Ridge,0.1872,0.0104,-0.2149,0.0109
+Gradient boosting,0.5560,0.0123,-0.0402,0.0096
+Random forest,0.5432,0.0120,-0.0074,0.0087
+Neural network,0.4955,0.0118,-0.0048,0.0091

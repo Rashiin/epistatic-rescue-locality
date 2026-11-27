@@ -1,0 +1,43 @@
+====================================================================
+DATA
+  genotypes loaded      : 8000
+  single mutants        : 57
+  double mutants        : 1083
+
+GO / NO-GO: usable backgrounds
+  mode=single  damage threshold f < 0.9
+     K  min candidates   usable backgrounds
+    10              15                   22
+    15              20                   22
+    20              25                   22
+  (the study needs >= 10 usable backgrounds)
+
+====================================================================
+LEAVE-ONE-BACKGROUND-OUT, K = 10, 22 backgrounds, 5 seeds
+  evaluated background x seed cases: 110
+  ranker                        Spearman    top-5 recovery        regret@5
+  additive               0.190 +/- 0.408   0.271 +/- 0.257 0.075 +/- 0.097
+  few_shot_local         0.351 +/- 0.340   0.278 +/- 0.195 0.081 +/- 0.146
+  few_shot_transfer      0.225 +/- 0.386   0.287 +/- 0.220 0.065 +/- 0.091
+  random                -0.015 +/- 0.200   0.200 +/- 0.168 0.096 +/- 0.141
+  zero_shot_plm       : not run (no --plm-scores supplied)
+
+====================================================================
+LEAVE-ONE-BACKGROUND-OUT, K = 15, 22 backgrounds, 5 seeds
+  evaluated background x seed cases: 110
+  ranker                        Spearman    top-5 recovery        regret@5
+  additive               0.187 +/- 0.428   0.307 +/- 0.261 0.067 +/- 0.091
+  few_shot_local         0.402 +/- 0.321   0.362 +/- 0.215 0.054 +/- 0.079
+  few_shot_transfer      0.209 +/- 0.410   0.340 +/- 0.228 0.055 +/- 0.085
+  random                 0.009 +/- 0.229   0.236 +/- 0.158 0.108 +/- 0.238
+  zero_shot_plm       : not run (no --plm-scores supplied)
+
+====================================================================
+LEAVE-ONE-BACKGROUND-OUT, K = 20, 22 backgrounds, 5 seeds
+  evaluated background x seed cases: 110
+  ranker                        Spearman    top-5 recovery        regret@5
+  additive               0.172 +/- 0.435   0.349 +/- 0.270 0.048 +/- 0.085
+  few_shot_local         0.413 +/- 0.322   0.464 +/- 0.221 0.031 +/- 0.063
+  few_shot_transfer      0.229 +/- 0.399   0.395 +/- 0.236 0.044 +/- 0.082
+  random                 0.044 +/- 0.215   0.295 +/- 0.174 0.068 +/- 0.124
+  zero_shot_plm       : not run (no --plm-scores supplied)

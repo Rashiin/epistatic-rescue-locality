@@ -1,0 +1,8 @@
+rows 15480  backgrounds 979  segments 12
+
+feature set                             by BACKGROUND         by SEGMENT     gap
+full (14 features)                       0.554 +/-0.012      -0.032 +/-0.010   0.586
+minus position                           0.539 +/-0.012      -0.066 +/-0.009   0.606
+minus s_m (additive feature)             0.559 +/-0.012       0.011 +/-0.010   0.548
+generic chemistry only                   0.491 +/-0.012      -0.050 +/-0.009   0.541
+generic + mutation identity              0.549 +/-0.012       0.005 +/-0.010   0.544

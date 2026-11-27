@@ -1,0 +1,17 @@
+./zeroshot.py:179: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  r = spearmanr(y, pr).correlation
+alignment Scer row vs AA_variants wild type: match=206 mismatch=0
+
+[1] pairwise epistasis vs evolutionary coupling, n = 1564 double mutants
+  |epsilon| vs coupling strength : rho = -0.039  (p = 1.2e-01)
+  epsilon   vs coupling strength : rho = +0.025
+  |epsilon| vs sequence distance : rho = +0.018
+  mean |epsilon|, top-decile coupled pairs : 0.112
+  mean |epsilon|, the rest                 : 0.110
+
+[2] zero-shot ranking, 18 damaged single-mutant backgrounds (f < 0.9, >= 15 candidates)
+  predictor                       mean rho      SE   n bg
+  additive (measured f on WT)        0.105   0.081     18
+  pssm                               0.193   0.072     18
+  coupling                           0.133   0.059     16
+  pssm_conditional                   0.080   0.085     11

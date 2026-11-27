@@ -1,0 +1,6 @@
+feature_set,by_background,by_background_se,by_segment,by_segment_se
+full (14),0.5560,0.0123,-0.0402,0.0096
+− position,0.5391,0.0123,-0.0613,0.0088
+− additive feature,0.5554,0.0123,-0.0039,0.0098
+generic chemistry,0.4867,0.0115,-0.0476,0.0091
++ mutation identity,0.5532,0.0122,0.0210,0.0098

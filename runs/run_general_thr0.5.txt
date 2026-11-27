@@ -1,0 +1,26 @@
+====================================================================
+DATA
+  genotypes loaded      : 721779
+  single mutants        : 231
+  double mutants        : 2152
+
+GO / NO-GO: usable backgrounds
+  mode=general  damage threshold f < 0.5
+     K  min candidates   usable backgrounds
+    10              18                   20
+    15              23                    0
+  (the study needs >= 10 usable backgrounds)
+
+====================================================================
+LEAVE-ONE-BACKGROUND-OUT, K = 10, 20 backgrounds, 5 seeds
+  evaluated background x seed cases: 53
+  ranker                        Spearman    top-5 recovery        regret@5
+  additive               0.161 +/- 0.384   0.642 +/- 0.157 0.037 +/- 0.109
+  few_shot_local        -0.026 +/- 0.335   0.585 +/- 0.122 0.032 +/- 0.106
+  few_shot_transfer     -0.056 +/- 0.313   0.619 +/- 0.136 0.081 +/- 0.164
+  random                 0.043 +/- 0.332   0.608 +/- 0.140 0.059 +/- 0.129
+  zero_shot_plm       : not run (no --plm-scores supplied)
+
+====================================================================
+LEAVE-ONE-BACKGROUND-OUT, K = 15, 0 backgrounds, 5 seeds
+  too few backgrounds to evaluate; skipping

@@ -1,0 +1,8 @@
+rows 15480 | biophys feats 14 | evolutionary feats 5
+
+feature set                  by BACKGROUND          by SEGMENT
+additive null                 0.078 +/-0.008        0.078 +/-0.008
+zero-shot PSSM alone          0.380 +/-0.012        0.380 +/-0.012
+biophysical only              0.559 +/-0.012       -0.037 +/-0.010
+evolutionary only             0.544 +/-0.012        0.063 +/-0.010
+both                          0.587 +/-0.012        0.176 +/-0.010

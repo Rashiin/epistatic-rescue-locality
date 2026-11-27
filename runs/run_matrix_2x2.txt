@@ -1,0 +1,7 @@
+dataset / design                    nbg               mean Spearman                paired contrasts
+------------------------------------------------------------------------------------------------------------------------------------------------------
+His3  A: damaged single bg   K=10    18  add  0.144  loc  0.044  lkp  0.187   loc-add -0.101+/-0.108(t=-0.9)     lkp-add +0.014+/-0.112(t=+0.1)
+His3  B: any damaged bg      K=10   234  add  0.097  loc  0.098  lkp  0.405   loc-add +0.001+/-0.023(t=+0.0)     lkp-add +0.308+/-0.026(t=+11.8)
+folA  A: damaged single bg   K=10    22  add  0.201  loc  0.376  lkp  0.253   loc-add +0.176+/-0.054(t=+3.3)     lkp-add +0.053+/-0.066(t=+0.8)
+folA  A: damaged single bg   K=20    22  add  0.207  loc  0.416  lkp  0.255   loc-add +0.209+/-0.051(t=+4.1)     lkp-add +0.049+/-0.067(t=+0.7)
+folA  B: any damaged bg      K=10   250  add  0.039  loc  0.107  lkp  0.148   loc-add +0.068+/-0.023(t=+2.9)     lkp-add +0.108+/-0.023(t=+4.7)

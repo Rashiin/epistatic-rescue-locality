@@ -1,0 +1,9 @@
+backgrounds: 979
+training rows: 15480  segments: 12
+
+model                grouped by BACKGROUND      grouped by SEGMENT     drop
+additive null                0.078 +/-0.008           0.078 +/-0.008        -
+ridge                        0.186 +/-0.010          -0.215 +/-0.011    0.401
+hist_gbm                     0.559 +/-0.012          -0.044 +/-0.010    0.603
+random_forest                0.544 +/-0.012          -0.007 +/-0.009    0.550
+mlp                          0.494 +/-0.012           0.001 +/-0.009    0.493
