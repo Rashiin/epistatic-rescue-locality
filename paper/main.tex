@@ -51,13 +51,14 @@ the standard prior for where epistasis should live, does not predict where
 epistasis is found ($\rho = -0.039$, $p = 0.12$, $n = 1564$ double mutants).
 Both results are invisible under the cross-validation design the field uses.
 Grouping held-out data by genetic background --- the careful choice --- leaves
-gradient boosting at $\rho = 0.559 \pm 0.012$; grouping by protein segment
-collapses the same model, features and metric to $-0.017 \pm 0.010$. The
+gradient boosting at $\rho = 0.556 \pm 0.012$; grouping by protein segment
+collapses the same model, features and metric to $-0.040 \pm 0.010$. The
 collapse appears for ridge regression, random forests and a neural network
 alike, is largest for the strongest learner, and survives every feature
 ablation we tried, so it is a property of the split rather than of any leaky
 column. It also reverses conclusions: under background grouping the trained
-models appear to beat an untrained alignment score ($0.380 \pm 0.012$) by half,
+models appear to beat an untrained alignment score ($0.380 \pm 0.012$) by
+nearly half,
 and under segment grouping all of them lose to it. In folA, which is a single
 three-residue site with no region structure, measurement on the target
 background does pay, rising monotonically with assay budget to
@@ -243,14 +244,14 @@ multilayer perceptron (64--32, early stopping).
 
 Figure~\ref{fig:collapse} shows the central result. Under background-grouped
 cross-validation, gradient boosting reaches
-$\rho = 0.559 \pm 0.012$ against measured rescue; under segment-grouped
+$\rho = 0.556 \pm 0.012$ against measured rescue; under segment-grouped
 cross-validation the same model with the same features reaches
-$-0.017 \pm 0.010$. Ridge falls from $0.186 \pm 0.010$ to $-0.215 \pm 0.011$,
-the random forest from $0.542 \pm 0.012$ to $-0.007 \pm 0.009$, and the neural
-network from $0.491 \pm 0.012$ to $0.007 \pm 0.009$. Every model class lands at
+$-0.040 \pm 0.010$. Ridge falls from $0.187 \pm 0.010$ to $-0.215 \pm 0.011$,
+the random forest from $0.543 \pm 0.012$ to $-0.007 \pm 0.009$, and the neural
+network from $0.496 \pm 0.012$ to $-0.005 \pm 0.009$. Every model class lands at
 zero once the held-out positions are genuinely unseen, and the size of the drop
-tracks the capacity of the learner: $0.58$ for gradient boosting, $0.55$ for the
-forest, $0.48$ for the network, $0.40$ for ridge. Capacity buys leakage, not
+tracks the capacity of the learner: $0.60$ for gradient boosting, $0.55$ for the
+forest, $0.50$ for the network, $0.40$ for ridge. Capacity buys leakage, not
 generalisation.
 
 \begin{figure}[t]
@@ -288,17 +289,17 @@ same assay, in the same organism, on the same scale.
 \subsection{The ranking of methods reverses with the split}
 
 The practical consequence is shown in Figure~\ref{fig:features}a. Under
-background grouping, trained models stand at $0.55$--$0.59$ against $0.380$ for
+background grouping, trained models stand at $0.55$--$0.58$ against $0.380$ for
 an untrained alignment score that requires no measurements at all; under segment
-grouping, the best of them reaches $0.174$ and all of them lose to it. A split
+grouping, the best of them reaches $0.176$ and all of them lose to it. A split
 that inflates a number is a nuisance; a split that reverses which method a
 reader should choose defeats the purpose of the benchmark.
 
 Adding the evolutionary block to the biophysical one lifts the region-held-out
-score from $-0.017$ to $0.174 \pm 0.010$, so evolutionary information is the
+score from $-0.040$ to $0.176 \pm 0.010$, so evolutionary information is the
 part that partially survives a region boundary. But it survives better untrained
 than trained: gradient boosting given \emph{only} the evolutionary block scores
-$0.062 \pm 0.010$ across regions, while the PSSM column inside that block scores
+$0.066 \pm 0.010$ across regions, while the PSSM column inside that block scores
 $0.380$ on its own. Fitting on other regions teaches region-specific weightings
 that do not transfer, and the fitted model ends up worse than the single feature
 it was handed.
@@ -316,10 +317,10 @@ never falls below $0.53$.}
 
 A natural guess is that one column is responsible --- the position index, or the
 additive feature, which is in effect a per-mutation lookup. Neither is
-(Figure~\ref{fig:features}b). Removing position leaves the gap at $0.609$;
-removing the additive feature leaves it at $0.544$; reducing the block to
-generic chemistry leaves $0.542$; and adding an explicit target-encoded mutation
-identity, computed within training folds only, leaves $0.535$ and adds nothing
+(Figure~\ref{fig:features}b). Removing position leaves the gap at $0.600$;
+removing the additive feature leaves it at $0.559$; reducing the block to
+generic chemistry leaves $0.534$; and adding an explicit target-encoded mutation
+identity, computed within training folds only, leaves $0.532$ and adds nothing
 the model had not already extracted.
 
 We attribute the leak to near-duplication of rows rather than to any feature.
