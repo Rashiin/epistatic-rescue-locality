@@ -63,11 +63,11 @@ To rebuild them from scratch, clone the two upstream repositories and run the
 adapters against your checkouts:
 
 ```
-python3 -I code/adapt_his3.py --repo <HIS3InterspeciesEpistasis checkout> \
+python3 code/adapt_his3.py --repo <HIS3InterspeciesEpistasis checkout> \
     --out data/his3/his3.csv --max-mut 2
-python3 -I code/adapt_his3.py --repo <HIS3InterspeciesEpistasis checkout> \
+python3 code/adapt_his3.py --repo <HIS3InterspeciesEpistasis checkout> \
     --out data/his3/his3_all.csv --max-mut 0
-python3 -I code/adapt_fola.py --repo <fitness_landscape_sampling checkout> \
+python3 code/adapt_fola.py --repo <fitness_landscape_sampling checkout> \
     --out data/fola/fola.csv
 ```
 
@@ -77,22 +77,24 @@ damage threshold (0.9) serves both landscapes.
 
 ## Reproducing the results
 
+Requires numpy, pandas, scikit-learn and matplotlib.
+
 ```
 gunzip -k data/his3/his3_all.csv.gz
-python3 -I code/splittest.py          # the split collapse, Figure 1
-python3 -I code/splittest2.py         # feature blocks and ablations, Figure 2
-python3 -I code/pilot.py              # assay-budget curves, Figure 3
-python3 -I code/mechanism.py          # coupling vs epistasis, Figure 4
-python3 -I code/figures.py            # redraw all figures from figdata/
+python3 code/splittest.py          # the split collapse, Figure 1
+python3 code/splittest2.py         # feature blocks and ablations, Figure 2
+python3 code/pilot.py              # assay-budget curves, Figure 3
+python3 code/mechanism.py          # coupling vs epistasis, Figure 4
+python3 code/figures.py            # redraw all figures from figdata/
 ```
 
-The scripts take `--data`, `--seeds`, `--K`, `--damage-thr` and related flags;
-run any of them with `--help` for the exact invocation. Nothing needs a GPU and
+The scripts take `--data`, `--seeds`, `--K`, `--damage-thr` and related flags.
+Run any of them with `--help` for the exact invocation. Nothing needs a GPU and
 the whole set runs on a laptop in minutes.
 
-The adapters treat the downloaded releases as untrusted input: nothing from them
-is executed, and every script is run with `python3 -I` from a directory other
-than the data directory, with paths passed as arguments.
+The adapters treat the downloaded releases as data rather than code. Nothing
+from them is executed, and the data directory is passed as a path argument
+rather than being the working directory, so no module is ever imported from it.
 
 ## What is not here
 
