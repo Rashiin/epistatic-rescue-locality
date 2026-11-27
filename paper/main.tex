@@ -11,7 +11,15 @@
 \usepackage{siunitx}
 \sisetup{detect-weight=true, detect-family=true}
 
-\journal{Computational Biology and Chemistry}
+%% No journal is named: this is a preprint, not a submission to any venue.
+%% Suppress elsarticle's "Preprint submitted to ..." first-page footer.
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\centerline{\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
 
 \begin{document}
 
@@ -40,26 +48,25 @@ evolution. We ask whether rescue measured in one part of a protein tells us
 anything about rescue in another part, using the His3 combinatorial deep
 mutational scan, in which twelve segments of a single enzyme were assayed as
 separate libraries, and the combinatorially complete folA landscape. Two
-biological results emerge. First, rescue information is strongly local: a
-candidate substitution's mean effect across other damaged backgrounds
+biological results emerge. The first is that rescue information is strongly
+local. A candidate substitution's mean effect across other damaged backgrounds
 \emph{within the same segment} predicts its effect on a held-out background far
 better than its effect on the wild type does, and this holds even when the
 training backgrounds share no mutation with the target
-($\Delta\rho = +0.230 \pm 0.029$, $t = +8.0$); across segments the same
-information is worth less than nothing. Second, evolutionary coupling strength,
-the standard prior for where epistasis should live, does not predict where
-epistasis is found ($\rho = -0.039$, $p = 0.12$, $n = 1564$ double mutants).
-Both results are invisible under the cross-validation design the field uses.
-Grouping held-out data by genetic background --- the careful choice --- leaves
-gradient boosting at $\rho = 0.556 \pm 0.012$; grouping by protein segment
-collapses the same model, features and metric to $-0.040 \pm 0.010$. The
+($\Delta\rho = +0.230 \pm 0.029$, $t = +8.0$), while across segments the same
+information is worth less than nothing. The second is that evolutionary coupling
+strength, the standard prior for where epistasis should live, does not predict
+where epistasis is found ($\rho = -0.039$, $p = 0.12$, $n = 1564$ double
+mutants). Both results are invisible under the cross-validation design the field
+uses. Grouping held-out data by genetic background, which is the careful choice,
+leaves gradient boosting at $\rho = 0.556 \pm 0.012$, while grouping by protein
+segment collapses the same model, features and metric to $-0.040 \pm 0.010$. The
 collapse appears for ridge regression, random forests and a neural network
 alike, is largest for the strongest learner, and survives every feature
 ablation we tried, so it is a property of the split rather than of any leaky
-column. It also reverses conclusions: under background grouping the trained
-models appear to beat an untrained alignment score ($0.380 \pm 0.012$) by
-nearly half,
-and under segment grouping all of them lose to it. In folA, which is a single
+column. It also reverses conclusions. Under background grouping the trained
+models appear to beat an untrained alignment score ($0.380 \pm 0.012$) by nearly
+half, and under segment grouping all of them lose to it. In folA, which is a single
 three-residue site with no region structure, measurement on the target
 background does pay, rising monotonically with assay budget to
 $\rho = 0.419 \pm 0.059$ at twenty assays against an additive null of $0.192$.
@@ -80,7 +87,7 @@ fitness landscape \sep cross-validation \sep data leakage
 Most amino-acid substitutions reduce protein function, yet damaged proteins are
 not evolutionary dead ends. A second substitution, often far from the first in
 sequence, can restore part of what was lost. These compensatory or rescuing
-mutations matter twice over: they are the mechanism by which deleterious alleles
+mutations matter twice over. They are the mechanism by which deleterious alleles
 persist and accumulate in natural populations, and they are the practical
 problem faced by anyone trying to repair or redesign a protein variant that does
 not work.
@@ -89,10 +96,10 @@ The question that follows is whether rescue is predictable. Deep mutational
 scanning now measures fitness for hundreds of thousands of multi-mutant
 genotypes, which makes the question empirical rather than theoretical, and a
 growing body of work trains models on these landscapes. The setting that matters
-for both applications above is conditional on a background: given a particular
+for both applications above is conditional on a background. Given a particular
 damaged variant, which further substitution helps? This is harder than ranking
 single mutants against the wild type, because the effect of a substitution
-depends on the background it lands in --- in His3, the effect of roughly 80\% of
+depends on the background it lands in. In His3 the effect of roughly 80\% of
 substitutions is background-dependent \citep{pokusaeva2019}.
 
 Recent work has characterised the phenomenon in detail. \citet{jiang2026}
@@ -118,8 +125,9 @@ of 53 ProteinGym assays and find that none beats a baseline built from single
 mutants alone. They exclude supervised models from the comparison on the
 argument that such models exploit protein-specific labels rather than any
 understanding of the landscape. We take that argument as a hypothesis and test
-it: the split we describe below is what turns it into a measurement. Where measurements are available, approaches
-differ in how they spend them: \citet{faure2024mochi} fit interpretable
+it, since the split we describe below is what turns it into a measurement.
+Where measurements are available, approaches differ in how they spend them.
+\citet{faure2024mochi} fit interpretable
 energetic models with explicit coupling terms to deep mutational scans,
 \citet{beck2025metalic} meta-learn across assays so that a handful of
 measurements on a new protein can be used in context, and active-learning
@@ -129,10 +137,10 @@ examine it.
 
 In taking it up we found that the answer depends almost entirely on a choice
 that is usually treated as a technicality. A combinatorial landscape is not a
-set of independent variants: two damaged backgrounds that differ by a single
+set of independent variants. Two damaged backgrounds that differ by a single
 substitution share most of their candidate second-site mutations and nearly all
 of their descriptive features. Holding out variants at random therefore leaks,
-and the obvious remedy --- holding out whole genetic backgrounds --- is the
+and the obvious remedy, holding out whole genetic backgrounds, is the
 split a careful reader would ask for. We show that it is not enough, and that
 the amount it leaves behind is not a correction at the margin but the entire
 signal.
@@ -147,16 +155,16 @@ required of it in the application. We contrast this with folA
 spanning three amino-acid sites, where there is no region to hold out and where,
 as it turns out, the conclusions run the other way.
 
-Our contributions are: (i) the biological finding that rescue information is
-local to a protein region and does not transfer across regions, together with
-the control showing that within-region transfer is genuine and not an artefact
-of overlapping genotypes; (ii) the negative result that evolutionary coupling
-strength does not predict where epistasis occurs; (iii) the methodological
-finding that background-grouped cross-validation retains essentially all of the
-leakage, that this is model-independent and not attributable to any single
-feature, and that it reverses the ranking of methods; and (iv) a
-budget-resolved demonstration, in a landscape dense enough to support it, of
-when measuring the target background is worth the assays.
+This paper makes four contributions. The first is biological. Rescue
+information is local to a protein region and does not transfer across regions,
+and a control shows that within-region transfer is genuine rather than an
+artefact of overlapping genotypes. The second is a negative result.
+Evolutionary coupling strength does not predict where epistasis occurs. The
+third is methodological. Background-grouped cross-validation retains
+essentially all of the leakage, the effect is model-independent and not
+attributable to any single feature, and it reverses the ranking of methods. The
+fourth is a budget-resolved demonstration, in a landscape dense enough to
+support it, of when measuring the target background is worth the assays.
 
 %% ======================================================= 2. Materials/methods
 \section{Materials and methods}
@@ -189,16 +197,16 @@ amino-acid genotypes, 8{,}000 of them free of stop codons, with 57 single and
 1{,}083 double mutants relative to the wild-type triple A26/D27/L28. We rescaled
 fitness to the His3 convention, $0 =$ median stop-codon genotype and
 $1 =$ wild type, so that a single damage threshold serves both landscapes. Note
-that under trimethoprim the wild type is not the optimum: it ranks 607th of
+that under trimethoprim the wild type is not the optimum, and ranks 607th of
 9{,}261. \citet{baheti2025} have since reanalysed the same landscape at the
 nucleotide level and report that pairwise epistasis there is \emph{fluid},
 switching character with the surrounding background, that global epistasis is
 weak overall ($R^2 \approx 0.13$) and concentrated at two catalytically
 important nucleotides, and that what is predictable from a background's fitness
 is the \emph{distribution} of effects around it rather than the effect of any
-particular substitution. Our folA question is the complementary one: given that
+particular substitution. Our folA question is the complementary one. Given that
 distribution, how many assays on the background itself are needed before a
-specific candidate can be ranked.
+specific candidate can be ranked?
 
 \subsection{Task}
 
@@ -218,13 +226,13 @@ this yields 979 backgrounds with at least fifteen measured candidates, and
 
 \subsection{Cross-validation designs}
 
-We compare two groupings, holding everything else fixed --- same rows, same
-features, same model, same hyperparameters, same metric:
+We compare two groupings and hold everything else fixed, so that the rows, the
+features, the model, the hyperparameters and the metric are the same in both.
 
 \begin{itemize}
-\item \textbf{grouped by genetic background}: all pairs belonging to one
-background fall on the same side of the split (5 folds);
-\item \textbf{grouped by protein segment}: all backgrounds in one of the twelve
+\item Grouped by genetic background. All pairs belonging to one
+background fall on the same side of the split (5 folds).
+\item Grouped by protein segment. All backgrounds in one of the twelve
 segments are held out together, so the model is asked about positions it has
 never seen (12 folds, leave-one-segment-out).
 \end{itemize}
@@ -232,21 +240,22 @@ never seen (12 folds, leave-one-segment-out).
 \subsection{Predictors}
 
 The \emph{additive null} scores a candidate by its measured fitness as a single
-mutant on the wild type; it is the non-additive signal to beat. The
+mutant on the wild type, and it is the non-additive signal to beat. The
 \emph{zero-shot PSSM} scores a candidate by $\log f_p(a) - \log f_p(\mathrm{wt})$
-from the 569-species His3 alignment supplied with the data; it requires no
-training and is therefore invariant to the split. The \emph{lookup} predictor
+from the 569-species His3 alignment supplied with the data, and since it
+requires no training it is invariant to the split. The \emph{lookup} predictor
 scores a candidate by its mean measured $\Delta f$ across other backgrounds. The
 \emph{few-shot local} predictor is a ridge regression fitted only on $K$
 candidates revealed at random from the target background.
 
 Trained models use two feature blocks. The \emph{biophysical} block has
-fourteen columns: changes in hydropathy, residue volume, charge and polarity,
-proline and glycine flags, sequence position, distance to the background's
-mutated positions, background fitness, the number of background mutations, and
-the additive feature. The \emph{evolutionary} block has five: the PSSM score,
-positional entropy, summed coupling at the position, maximum coupling to a
-background position, and the summed PSSM of the background. Models are ridge
+fourteen columns, which are changes in hydropathy, residue volume, charge and
+polarity, proline and glycine flags, sequence position, distance to the
+background's mutated positions, background fitness, the number of background
+mutations, and the additive feature. The \emph{evolutionary} block has five,
+which are the PSSM score, positional entropy, summed coupling at the position,
+maximum coupling to a background position, and the summed PSSM of the
+background. Models are ridge
 ($\alpha = 10$), histogram gradient boosting (300 iterations, learning rate
 $0.08$, minimum 20 samples per leaf), a random forest (300 trees) and a
 multilayer perceptron (64--32, early stopping).
@@ -258,22 +267,23 @@ multilayer perceptron (64--32, early stopping).
 
 Figure~\ref{fig:collapse} shows the central result. Under background-grouped
 cross-validation, gradient boosting reaches
-$\rho = 0.556 \pm 0.012$ against measured rescue; under segment-grouped
+$\rho = 0.556 \pm 0.012$ against measured rescue, and under segment-grouped
 cross-validation the same model with the same features reaches
 $-0.040 \pm 0.010$. Ridge falls from $0.187 \pm 0.010$ to $-0.215 \pm 0.011$,
 the random forest from $0.543 \pm 0.012$ to $-0.007 \pm 0.009$, and the neural
-network from $0.496 \pm 0.012$ to $-0.005 \pm 0.009$. Every model class lands at
-zero once the held-out positions are genuinely unseen, and the size of the drop
-tracks the capacity of the learner: $0.60$ for gradient boosting, $0.55$ for the
-forest, $0.50$ for the network, $0.40$ for ridge. Capacity buys leakage, not
-generalisation.
+network from $0.496 \pm 0.012$ to $-0.005 \pm 0.009$. Every model class loses
+its signal once the held-out positions are genuinely unseen, with ridge
+overshooting into negative correlation, and the size of the drop tracks the
+capacity of the learner. It is $0.60$ for gradient boosting, $0.55$ for the
+forest, $0.50$ for the network and $0.40$ for ridge. Capacity buys leakage
+rather than generalisation.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig1_split_collapse.pdf}
 \caption{Four model classes evaluated on the same 979 His3 backgrounds and
-15{,}480 pairs, differing only in how folds are grouped. Reference lines: the
-additive null and the untrained alignment PSSM, both invariant to the split.
+15{,}480 pairs, differing only in how folds are grouped. The reference lines are
+the additive null and the untrained alignment PSSM, both invariant to the split.
 Error bars are standard errors across backgrounds.}
 \label{fig:collapse}
 \end{figure}
@@ -281,17 +291,18 @@ Error bars are standard errors across backgrounds.}
 Two controls rule out the obvious alternatives. Segment-held-out training pools
 are smaller than background-held-out ones, but matching their size still leaves
 a gap of $+0.058 \pm 0.008$ ($t = +7.4$, $n = 276$), so volume is not the
-explanation. And ranking backgrounds by candidate count placed 187 of the top
-300 in a single segment; all analyses here therefore use either all 979 usable
+explanation. Ranking backgrounds by candidate count also placed 187 of the top
+300 in a single segment, so all analyses here use either all 979 usable
 backgrounds or a segment-balanced sample.
 
-Within a region, by contrast, transfer is real. The lookup predictor --- a
-candidate's mean measured $\Delta f$ on other damaged backgrounds in the same
-segment --- reaches $\rho = 0.405$ where the additive null reaches $0.097$.
-Restricting its training backgrounds to those sharing \emph{no mutation} with
-the target, so that no overlapping genotype can be read off, it still beats the
-additive null by $+0.230 \pm 0.029$ ($t = +8.0$, $n = 220$). Across segments the
-same pooling is worth less than nothing: leave-one-segment-out transfer scores
+Within a region, by contrast, transfer is real. The lookup predictor scores a
+candidate by its mean measured $\Delta f$ on other damaged backgrounds in the
+same segment, and it reaches $\rho = 0.405$ where the additive null reaches
+$0.097$. Restricting its training backgrounds to those sharing \emph{no
+mutation} with the target, so that no overlapping genotype can be read off, it
+still beats the additive null by $+0.230 \pm 0.029$ ($t = +8.0$, $n = 220$).
+Across segments the same pooling is worth less than nothing, and
+leave-one-segment-out transfer scores
 $-0.052 \pm 0.025$ below the additive null ($t = -2.1$).
 
 The biological reading is that a substitution's rescuing behaviour is a property
@@ -303,16 +314,16 @@ same assay, in the same organism, on the same scale.
 \subsection{The ranking of methods reverses with the split}
 
 The practical consequence is shown in Figure~\ref{fig:features}a. Under
-background grouping, trained models stand at $0.55$--$0.58$ against $0.380$ for
-an untrained alignment score that requires no measurements at all; under segment
-grouping, the best of them reaches $0.176$ and all of them lose to it. A split
-that inflates a number is a nuisance; a split that reverses which method a
-reader should choose defeats the purpose of the benchmark.
+background grouping, trained models stand at $0.55$ to $0.58$ against $0.380$
+for an untrained alignment score that requires no measurements at all. Under
+segment grouping the best of them reaches $0.176$ and all of them lose to it. A
+split that inflates a number is a nuisance, but a split that reverses which
+method a reader should choose defeats the purpose of the benchmark.
 
 Adding the evolutionary block to the biophysical one lifts the region-held-out
 score from $-0.040$ to $0.176 \pm 0.010$, so evolutionary information is the
-part that partially survives a region boundary. But it survives better untrained
-than trained: gradient boosting given \emph{only} the evolutionary block scores
+part that partially survives a region boundary. It survives better untrained
+than trained. Gradient boosting given \emph{only} the evolutionary block scores
 $0.066 \pm 0.010$ across regions, while the PSSM column inside that block scores
 $0.380$ on its own. Fitting on other regions teaches region-specific weightings
 that do not transfer, and the fitted model ends up worse than the single feature
@@ -329,11 +340,11 @@ never falls below $0.53$.}
 
 \subsection{The leak has no single carrier}
 
-A natural guess is that one column is responsible --- the position index, or the
-additive feature, which is in effect a per-mutation lookup. Neither is
-(Figure~\ref{fig:features}b). Removing position leaves the gap at $0.600$;
-removing the additive feature leaves it at $0.559$; reducing the block to
-generic chemistry leaves $0.534$; and adding an explicit target-encoded mutation
+A natural guess is that one column is responsible, either the position index or
+the additive feature, which is in effect a per-mutation lookup. Neither is
+(Figure~\ref{fig:features}b). Removing position leaves the gap at $0.600$,
+removing the additive feature leaves it at $0.559$, reducing the block to
+generic chemistry leaves $0.534$, and adding an explicit target-encoded mutation
 identity, computed within training folds only, leaves $0.532$ and adds nothing
 the model had not already extracted.
 
@@ -341,7 +352,7 @@ We attribute the leak to near-duplication of rows rather than to any feature.
 Two backgrounds differing by one substitution have almost the same background
 fitness, overlapping candidate sets and nearly identical feature vectors, so a
 flexible learner recovers the target by proximity whatever the columns are
-called. Feature hygiene cannot fix this; only the split can.
+called. Feature hygiene cannot fix this, and only the split can.
 
 \subsection{Evolutionary coupling does not locate epistasis}
 
@@ -349,7 +360,7 @@ If epistasis were concentrated between evolutionarily coupled positions, the
 locality we observe would have a ready explanation and a ready predictor. It
 does not. Across the 1{,}564 double mutants whose two single mutants are both
 measured and whose position pair carries a coupling score, coupling strength is
-uncorrelated with the magnitude of epistasis ($\rho = -0.039$, $p = 0.12$;
+uncorrelated with the magnitude of epistasis ($\rho = -0.039$, $p = 0.12$, see
 Figure~\ref{fig:coupling}). Signed epistasis against coupling gives $+0.025$ and
 sequence separation $+0.018$. Mean $|\varepsilon|$ among the top-decile coupled
 pairs is $0.112$ against $0.110$ for the rest, and no decile departs from the
@@ -360,23 +371,23 @@ prior for where epistasis should be found does not hold here.
 \centering
 \includegraphics[width=0.52\linewidth]{figures/fig4_coupling_null.pdf}
 \caption{Mean absolute epistasis by decile of evolutionary coupling strength
-across 1{,}564 His3 double mutants. Dashed line, overall mean.}
+across 1{,}564 His3 double mutants. The dashed line is the overall mean.}
 \label{fig:coupling}
 \end{figure}
 
-\subsection{Where measurement pays: a landscape without regions}
+\subsection{Where measurement pays in a landscape without regions}
 
 folA is a single three-residue active site, so there is no region to hold out.
 Combinatorial completeness also means every damaged single-mutant background has
-38 measured candidates, which --- unlike His3 --- supports a budget of twenty
+38 measured candidates, which, unlike His3, supports a budget of twenty
 assays per background. Where His3 yields 18, 3 and 0 usable backgrounds at
 $K = 10, 15, 20$, folA yields 22 at all three.
 
 Here measuring the target background does pay, and the budget curve is clean
 (Figure~\ref{fig:budget}). Few-shot local rises from $0.375 \pm 0.061$ at
 $K = 10$ to $0.419 \pm 0.059$ at $K = 20$, while the additive null is flat near
-$0.19$ --- it has no budget to spend. The paired advantage grows with budget:
-$+0.185 \pm 0.052$ ($t = 3.6$), $+0.214 \pm 0.057$ ($t = 3.7$) and
+$0.19$, since it has no budget to spend. The paired advantage grows with budget,
+from $+0.185 \pm 0.052$ ($t = 3.6$) through $+0.214 \pm 0.057$ ($t = 3.7$) to
 $+0.227 \pm 0.052$ ($t = 4.3$) at $K = 10, 15, 20$. Top-5 recovery improves in
 step, from $0.283$ to $0.455$.
 
@@ -403,19 +414,19 @@ The two landscapes disagree about what to do, and the disagreement is
 informative rather than awkward. In His3, where many damaged backgrounds in a
 region have already been assayed, the best cheap predictor of whether a
 substitution will rescue a new background in that region is its average measured
-effect on the others --- not its effect on the wild type, which is close to
+effect on the others, and not its effect on the wild type, which is close to
 uninformative. In folA, where the region is a single active site and each
 background has a dense set of measured neighbours, assays spent on the target
 background itself buy a real and growing improvement. What does not work in
-either landscape is pooling other backgrounds into a trained regressor: it is
+either landscape is pooling other backgrounds into a trained regressor. That is
 worse than fitting the target alone in folA, and worse than doing nothing across
 regions in His3.
 
 That rescue is region-local is consistent with the view that compensation works
-through local structural context --- repacking, charge compensation, restored
-contacts --- rather than through a property of the substituting residue that
-travels with it. Our coupling result sharpens the point in an unexpected
-direction: the locality is real, but it is not the locality that evolutionary
+through local structural context such as repacking, charge compensation and
+restored contacts, rather than through a property of the substituting residue
+that travels with it. Our coupling result sharpens the point in an unexpected
+direction. The locality is real, but it is not the locality that evolutionary
 couplings describe. Coupled pairs are no more epistatic than uncoupled ones in
 this landscape, so a model cannot be told in advance where to look.
 
@@ -423,29 +434,30 @@ That an untrained alignment score ends up ahead of every trained model across
 regions should not be read as evidence that zero-shot prediction has solved
 anything. At $0.380$ it is a weak predictor in absolute terms, and
 \citet{kolchina2026} show across 53 assays that zero-shot models lose their
-advantage precisely on the epistatic genotypes. The two results fit together:
-zero-shot scores do not capture epistasis, and trained models that appear to
+advantage precisely on the epistatic genotypes. The two results fit together.
+Zero-shot scores do not capture epistasis, and trained models that appear to
 capture it are, under the split that matters, capturing the training set
 instead. What wins here wins by default.
 
 The methodological implication is more general than the biology. Every result in
 Section~3.1 would have been reported as a success under the split the field
 normally uses, and the success would have been entirely an artefact. We do not
-think this is specific to His3: any combinatorial landscape has the property
-that neighbouring backgrounds share candidates and features, and the number of
+think this is specific to His3, since any combinatorial landscape has the
+property that neighbouring backgrounds share candidates and features, and the number of
 such landscapes is growing. Where a landscape has a natural region structure, we
 recommend reporting both numbers and treating the region-held-out figure as the
 one that describes the intended application. Where it does not, as in folA, the
 honest alternative is to report the budget curve and to state plainly that
 generalisation to new positions has not been tested.
 
-\paragraph{Limitations.} Two landscapes, and only one of them has multiple
-regions; the claim that the segment boundary is the relevant one rests on His3
-alone. The region-held-out split is the hardest available, and it is the right
-one for the application we describe but not for every use --- a model intended
-only for positions already characterised faces an easier problem, and should
-say so. Our features are tabular and hand-built; a representation learned across
-many proteins might transfer where these do not, and testing that is the natural
+\paragraph{Limitations.} We use two landscapes and only one of them has multiple
+regions, so the claim that the segment boundary is the relevant one rests on
+His3 alone. The region-held-out split is the hardest available, and it is the
+right one for the application we describe but not for every use. A model
+intended only for positions already characterised faces an easier problem, and
+should say so. Our features are tabular and hand-built, so a representation
+learned across many proteins might transfer where these do not, and testing
+that is the natural
 next step. Finally, the assay-budget results rest on 22 folA backgrounds, which
 is enough for the paired comparisons reported but not for fine distinctions
 between models.
@@ -456,7 +468,7 @@ Rescue of a damaged protein by a second substitution is predictable within a
 region of a protein and not between regions, and the evolutionary couplings that
 might have been expected to mark epistatic positions do not. Both facts are
 hidden by cross-validation that groups held-out data by genetic background, a
-design that looks careful and leaves essentially all of the leakage in place; it
+design that looks careful and leaves essentially all of the leakage in place. It
 inflates a gradient-boosting model from approximately zero to $0.56$ and inverts
 its ranking against a baseline that needs no data at all. Region-held-out
 evaluation costs nothing to run and should be the default wherever a landscape
